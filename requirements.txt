@@ -1,0 +1,4 @@
+# Runtime dependencies for Goku Desktop Pet.
+PySide6>=6.5
+# Linux only: used to detect other windows on X11 sessions.
+python-xlib>=0.33 ; sys_platform == "linux"

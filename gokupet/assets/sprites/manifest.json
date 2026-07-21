@@ -1,0 +1,279 @@
+{
+  "animations": {
+    "idle": {
+      "frames": [
+        {
+          "file": "idle/00.png",
+          "w": 262,
+          "h": 446
+        }
+      ],
+      "fps": 1,
+      "loop": true,
+      "native": 0.4
+    },
+    "stance": {
+      "frames": [
+        {
+          "file": "stance/00.png",
+          "w": 298,
+          "h": 448
+        }
+      ],
+      "fps": 1,
+      "loop": true,
+      "native": 0.4
+    },
+    "ui_punch": {
+      "frames": [
+        {
+          "file": "ui_punch/00.png",
+          "w": 574,
+          "h": 609
+        }
+      ],
+      "fps": 1,
+      "loop": true,
+      "native": 0.3
+    },
+    "kamehameha": {
+      "frames": [
+        {
+          "file": "kamehameha/00.png",
+          "w": 127,
+          "h": 154
+        },
+        {
+          "file": "kamehameha/01.png",
+          "w": 127,
+          "h": 136
+        },
+        {
+          "file": "kamehameha/02.png",
+          "w": 157,
+          "h": 148
+        }
+      ],
+      "fps": 5,
+      "loop": false,
+      "native": 1.15
+    },
+    "walk": {
+      "frames": [
+        {
+          "file": "walk/00.png",
+          "w": 91,
+          "h": 186
+        },
+        {
+          "file": "walk/01.png",
+          "w": 85,
+          "h": 179
+        },
+        {
+          "file": "walk/02.png",
+          "w": 109,
+          "h": 173
+        },
+        {
+          "file": "walk/03.png",
+          "w": 90,
+          "h": 178
+        }
+      ],
+      "fps": 6,
+      "loop": true,
+      "native": 1.0
+    },
+    "fly": {
+      "frames": [
+        {
+          "file": "fly/00.png",
+          "w": 94,
+          "h": 158
+        },
+        {
+          "file": "fly/01.png",
+          "w": 111,
+          "h": 169
+        },
+        {
+          "file": "fly/02.png",
+          "w": 85,
+          "h": 177
+        }
+      ],
+      "fps": 6,
+      "loop": true,
+      "native": 1.0
+    },
+    "jump": {
+      "frames": [
+        {
+          "file": "jump/00.png",
+          "w": 87,
+          "h": 162
+        },
+        {
+          "file": "jump/01.png",
+          "w": 94,
+          "h": 165
+        },
+        {
+          "file": "jump/02.png",
+          "w": 111,
+          "h": 169
+        },
+        {
+          "file": "jump/03.png",
+          "w": 85,
+          "h": 177
+        },
+        {
+          "file": "jump/04.png",
+          "w": 88,
+          "h": 181
+        }
+      ],
+      "fps": 11,
+      "loop": false,
+      "native": 1.0
+    },
+    "crouch": {
+      "frames": [
+        {
+          "file": "crouch/00.png",
+          "w": 87,
+          "h": 162
+        }
+      ],
+      "fps": 1,
+      "loop": true,
+      "native": 1.0
+    },
+    "rise": {
+      "frames": [
+        {
+          "file": "rise/00.png",
+          "w": 94,
+          "h": 165
+        }
+      ],
+      "fps": 1,
+      "loop": true,
+      "native": 1.0
+    },
+    "fall": {
+      "frames": [
+        {
+          "file": "fall/00.png",
+          "w": 85,
+          "h": 177
+        }
+      ],
+      "fps": 1,
+      "loop": true,
+      "native": 1.0
+    },
+    "land": {
+      "frames": [
+        {
+          "file": "land/00.png",
+          "w": 88,
+          "h": 181
+        }
+      ],
+      "fps": 1,
+      "loop": true,
+      "native": 1.0
+    },
+    "dangle": {
+      "frames": [
+        {
+          "file": "dangle/00.png",
+          "w": 94,
+          "h": 165
+        },
+        {
+          "file": "dangle/01.png",
+          "w": 111,
+          "h": 169
+        }
+      ],
+      "fps": 5,
+      "loop": true,
+      "native": 1.0
+    },
+    "climb": {
+      "frames": [
+        {
+          "file": "climb/00.png",
+          "w": 94,
+          "h": 165
+        },
+        {
+          "file": "climb/01.png",
+          "w": 88,
+          "h": 181
+        }
+      ],
+      "fps": 4,
+      "loop": true,
+      "native": 1.0
+    },
+    "shadowbox": {
+      "frames": [
+        {
+          "file": "shadowbox/00.png",
+          "w": 94,
+          "h": 160
+        },
+        {
+          "file": "shadowbox/01.png",
+          "w": 87,
+          "h": 179
+        },
+        {
+          "file": "shadowbox/02.png",
+          "w": 102,
+          "h": 175
+        },
+        {
+          "file": "shadowbox/03.png",
+          "w": 90,
+          "h": 179
+        },
+        {
+          "file": "shadowbox/04.png",
+          "w": 94,
+          "h": 168
+        },
+        {
+          "file": "shadowbox/05.png",
+          "w": 102,
+          "h": 175
+        }
+      ],
+      "fps": 7,
+      "loop": true,
+      "native": 1.0
+    },
+    "celebrate": {
+      "frames": [
+        {
+          "file": "celebrate/00.png",
+          "w": 105,
+          "h": 168
+        },
+        {
+          "file": "celebrate/01.png",
+          "w": 91,
+          "h": 172
+        }
+      ],
+      "fps": 4,
+      "loop": true,
+      "native": 1.0
+    }
+  }
+}

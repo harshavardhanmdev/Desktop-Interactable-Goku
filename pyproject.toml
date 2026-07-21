@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "goku-desktop-pet"
+version = "1.0.0"
+description = "A pixel art Goku who lives on your desktop, walks around, stands on your windows, and fires a Kamehameha at your cursor."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "harshavardhanmdev" }]
+keywords = ["desktop-pet", "goku", "dragon-ball", "pixel-art", "shimeji", "pyside6"]
+classifiers = [
+    "Environment :: X11 Applications :: Qt",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: Games/Entertainment",
+]
+dependencies = [
+    "PySide6>=6.5",
+    "python-xlib>=0.33 ; sys_platform == 'linux'",
+]
+
+[project.urls]
+Homepage = "https://github.com/harshavardhanmdev/Desktop-Interactable-Goku"
+Repository = "https://github.com/harshavardhanmdev/Desktop-Interactable-Goku"
+Issues = "https://github.com/harshavardhanmdev/Desktop-Interactable-Goku/issues"
+
+[project.gui-scripts]
+goku-pet = "gokupet.__main__:main"
+
+[tool.setuptools]
+packages = ["gokupet", "gokupet.platforms"]
+
+[tool.setuptools.package-data]
+gokupet = [
+    "assets/*.png",
+    "assets/*.ico",
+    "assets/sprites/*.json",
+    "assets/sprites/*/*.png",
+]

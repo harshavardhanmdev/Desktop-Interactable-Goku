@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Goku Desktop Pet
+Comment=A pixel art Goku who lives on your desktop
+Exec=goku-pet
+Icon=goku-pet
+Terminal=false
+Categories=Game;Amusement;
+StartupNotify=false
