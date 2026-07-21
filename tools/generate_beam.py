@@ -188,6 +188,27 @@ def dust(frame: int, gw: int = 22, gh: int = 10) -> Image.Image:
     return img
 
 
+def rope(gw: int = 8, gh: int = 16) -> Image.Image:
+    """A vertically tiling twisted rope for climbing."""
+    img = grid(gw, gh)
+    px = img.load()
+    outline = (74, 48, 22, 255)
+    tan = (150, 104, 52, 255)
+    light = (196, 150, 92, 255)
+    for y in range(gh):
+        # Two diagonal strands that wrap, offset by half a period.
+        for phase, base in ((0.0, tan), (gh / 2, tan)):
+            fx = 1.5 + 2.0 * math.sin((y + phase) * 2 * math.pi / gh)
+            cx = gw / 2 + fx
+            for x in range(gw):
+                if abs(x - cx) <= 1.4:
+                    px[x, y] = light if (x - cx) < 0 else base
+        # Side outline.
+        px[1, y] = outline
+        px[gw - 2, y] = outline
+    return img
+
+
 def zzz() -> Image.Image:
     """Three rising Z glyphs for napping."""
     img = grid(20, 20)
@@ -240,6 +261,7 @@ def main() -> None:
     for i in range(3):
         save(dust(i), "dust", f"{i:02d}.png")
     save(zzz(), "fx", "zzz.png")
+    save(rope(), "fx", "rope.png")
     make_icon()
     print("beam and effect sprites generated")
 

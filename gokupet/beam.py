@@ -1,16 +1,17 @@
-"""A full desktop, click through overlay that draws the Kamehameha beam.
+"""A click through overlay that draws the Kamehameha beam.
 
-The pet feeds it an origin (Goku's hands), a target (the cursor at the moment of
-firing) and a phase t in 0..1. The overlay rotates a tiled beam body from origin
-toward target, caps it with a bright head, flares a muzzle at the hands and
-bursts an impact where it lands. It is shown only while firing.
+The pet feeds it an origin (Goku's hand), a target (the cursor at the moment of
+firing) and a phase t in 0..1. The overlay sizes itself to just the beam's
+bounding box (not the whole desktop, which could interfere with the cursor),
+rotates a tiled beam body from the hand toward the target, caps it with a bright
+head, flares a small muzzle at the hand, and bursts an impact where it lands.
 """
 
 from __future__ import annotations
 
 import math
 
-from PySide6.QtCore import QPointF, Qt
+from PySide6.QtCore import QPointF, QRect, Qt
 from PySide6.QtGui import QGuiApplication, QPainter
 from PySide6.QtWidgets import QWidget
 
@@ -21,6 +22,7 @@ class BeamOverlay(QWidget):
         self.assets = assets
         self._beam = None
         self._t_anim = 0.0
+        self._off = (0, 0)
         self.setWindowFlags(
             Qt.FramelessWindowHint
             | Qt.WindowStaysOnTopHint
@@ -30,12 +32,6 @@ class BeamOverlay(QWidget):
         self.setAttribute(Qt.WA_TranslucentBackground, True)
         self.setAttribute(Qt.WA_TransparentForMouseEvents, True)
         self.setAttribute(Qt.WA_ShowWithoutActivating, True)
-        self._place_over_desktop()
-
-    def _place_over_desktop(self) -> None:
-        geo = QGuiApplication.primaryScreen().virtualGeometry()
-        self._origin_offset = geo.topLeft()
-        self.setGeometry(geo)
 
     def set_beam(self, beam: dict | None, unit: float, dt: float) -> None:
         self._unit = unit
@@ -46,8 +42,20 @@ class BeamOverlay(QWidget):
             self._beam = None
             return
         self._beam = beam
+        ox, oy = beam["origin"]
+        tx, ty = beam["target"]
+        pad = int(1.7 * unit)
+        left = int(min(ox, tx)) - pad
+        top = int(min(oy, ty)) - pad
+        right = int(max(ox, tx)) + pad
+        bottom = int(max(oy, ty)) + pad
+        virt = QGuiApplication.primaryScreen().virtualGeometry()
+        rect = QRect(left, top, right - left, bottom - top).intersected(
+            virt.adjusted(-pad, -pad, pad, pad)
+        )
+        self._off = (rect.left(), rect.top())
+        self.setGeometry(rect)
         if not self.isVisible():
-            self._place_over_desktop()
             self.show()
             self.raise_()
         self.update()
@@ -58,11 +66,10 @@ class BeamOverlay(QWidget):
         u = self._unit
         ox, oy = self._beam["origin"]
         tx, ty = self._beam["target"]
-        off = self._origin_offset
-        ox -= off.x(); oy -= off.y()
-        tx -= off.x(); ty -= off.y()
+        oxl, oyl = ox - self._off[0], oy - self._off[1]
+        txl, tyl = tx - self._off[0], ty - self._off[1]
 
-        dx, dy = tx - ox, ty - oy
+        dx, dy = txl - oxl, tyl - oyl
         full_len = math.hypot(dx, dy)
         if full_len < 1:
             return
@@ -70,49 +77,43 @@ class BeamOverlay(QWidget):
         t = self._beam["t"]
         grow = min(1.0, t / 0.18)
         length = full_len * grow
-
-        thickness = 0.40 * u * (0.85 + 0.15 * math.sin(self._t_anim * 22))
+        thickness = max(4.0, 0.34 * u * (0.85 + 0.15 * math.sin(self._t_anim * 22)))
 
         p = QPainter(self)
         p.setRenderHint(QPainter.SmoothPixmapTransform, False)
-        p.translate(ox, oy)
-        p.save()
-        p.rotate(angle)
 
-        seg = self.assets.effect("beam_segment", int(self._t_anim * 20))
-        if not seg.isNull():
-            seg_w = max(2, thickness)
-            scale = seg_w / seg.width()
-            drawn = 0.0
-            i = 0
-            scroll = (self._t_anim * 3.0) % 1.0
-            start = -scroll * seg_w
-            x = start
-            while x < length:
-                frame = self.assets.effect("beam_segment", (i + int(self._t_anim * 18)))
+        # Beam body and muzzle, drawn in a rotated frame anchored at the hand.
+        p.save()
+        p.translate(oxl, oyl)
+        p.rotate(angle)
+        seg_w = thickness
+        scroll = (self._t_anim * 3.0) % 1.0
+        x = -scroll * seg_w
+        i = 0
+        while x < length:
+            frame = self.assets.effect("beam_segment", (i + int(self._t_anim * 18)))
+            if not frame.isNull():
                 p.drawPixmap(
                     QPointF(x, -seg_w / 2),
                     frame.scaled(int(seg_w), int(seg_w), Qt.IgnoreAspectRatio, Qt.FastTransformation),
                 )
-                x += seg_w * 0.85
-                i += 1
-
-        # Muzzle flare at the hands.
+            x += seg_w * 0.85
+            i += 1
         muz = self.assets.effect("beam_muzzle")
         if not muz.isNull():
-            ms = 0.85 * u
+            ms = 0.5 * u
             p.drawPixmap(
                 QPointF(-ms / 2, -ms / 2),
                 muz.scaled(int(ms), int(ms), Qt.IgnoreAspectRatio, Qt.FastTransformation),
             )
         p.restore()
 
-        # Head at the tip and impact at the cursor, drawn upright (no rotation).
-        tip_x = ox + math.cos(math.radians(angle)) * length
-        tip_y = oy + math.sin(math.radians(angle)) * length
+        # Head at the tip and impact at the target, in plain (unrotated) coords.
+        tip_x = oxl + math.cos(math.radians(angle)) * length
+        tip_y = oyl + math.sin(math.radians(angle)) * length
         head = self.assets.effect("beam_head", int(self._t_anim * 16))
         if not head.isNull():
-            hs = 1.0 * u
+            hs = 0.85 * u
             p.drawPixmap(
                 QPointF(tip_x - hs / 2, tip_y - hs / 2),
                 head.scaled(int(hs), int(hs), Qt.IgnoreAspectRatio, Qt.FastTransformation),
@@ -120,9 +121,9 @@ class BeamOverlay(QWidget):
         if grow >= 0.999:
             burst = self.assets.effect("impact", int(self._t_anim * 14))
             if not burst.isNull():
-                bs = 1.2 * u * (0.8 + 0.2 * math.sin(self._t_anim * 18))
+                bs = 1.25 * u * (0.85 + 0.15 * math.sin(self._t_anim * 18))
                 p.drawPixmap(
-                    QPointF(tx - bs / 2, ty - bs / 2),
+                    QPointF(txl - bs / 2, tyl - bs / 2),
                     burst.scaled(int(bs), int(bs), Qt.IgnoreAspectRatio, Qt.FastTransformation),
                 )
         p.end()

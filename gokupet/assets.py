@@ -12,7 +12,7 @@ import json
 import os
 
 from PySide6.QtCore import Qt
-from PySide6.QtGui import QImage, QPixmap, QTransform
+from PySide6.QtGui import QColor, QImage, QPainter, QPixmap, QTransform
 
 ASSET_ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets")
 SPRITE_ROOT = os.path.join(ASSET_ROOT, "sprites")
@@ -76,6 +76,7 @@ class AssetManager:
             "impact": [f"impact/{i:02d}.png" for i in range(3)],
             "dust": [f"dust/{i:02d}.png" for i in range(3)],
             "zzz": ["fx/zzz.png"],
+            "rope": ["fx/rope.png"],
         }
         for key, files in groups.items():
             pix = []
@@ -89,9 +90,25 @@ class AssetManager:
         self.render_scale = render_scale
         self._cache.clear()
 
-    def frame(self, anim: str, index: int, mirror: bool = False, flip_v: bool = False) -> QPixmap:
-        asset = self.animations[anim]
-        key = (anim, index % asset.count, mirror, flip_v, round(self.render_scale, 4))
+    def resolve(self, anim: str, form: str = "base") -> str:
+        """Map an animation plus form to a concrete animation name."""
+        if form and form != "base":
+            cand = f"{anim}__{form}"
+            if cand in self.animations:
+                return cand
+        return anim
+
+    def frame(
+        self,
+        anim: str,
+        index: int,
+        mirror: bool = False,
+        flip_v: bool = False,
+        form: str = "base",
+    ) -> QPixmap:
+        name = self.resolve(anim, form)
+        asset = self.animations[name]
+        key = (name, index % asset.count, mirror, flip_v, round(self.render_scale, 4))
         cached = self._cache.get(key)
         if cached is not None:
             return cached
@@ -100,6 +117,25 @@ class AssetManager:
             pix = pix.transformed(QTransform().scale(-1 if mirror else 1, -1 if flip_v else 1))
         self._cache[key] = pix
         return pix
+
+    def silhouette(self, anim, index, mirror, flip_v, form, rgba) -> QPixmap:
+        """A solid colour copy of a frame, used to paint a transformation aura."""
+        name = self.resolve(anim, form)
+        key = ("sil", name, index % self.animations[name].count, mirror, flip_v, rgba,
+               round(self.render_scale, 4))
+        cached = self._cache.get(key)
+        if cached is not None:
+            return cached
+        src = self.frame(anim, index, mirror, flip_v, form)
+        pm = QPixmap(src.size())
+        pm.fill(Qt.transparent)
+        p = QPainter(pm)
+        p.drawPixmap(0, 0, src)
+        p.setCompositionMode(QPainter.CompositionMode_SourceIn)
+        p.fillRect(pm.rect(), QColor(*rgba))
+        p.end()
+        self._cache[key] = pm
+        return pm
 
     def effect(self, key: str, index: int = 0) -> QPixmap:
         seq = self._effects.get(key) or []

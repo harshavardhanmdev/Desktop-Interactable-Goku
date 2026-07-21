@@ -1,41 +1,5 @@
 {
   "animations": {
-    "idle": {
-      "frames": [
-        {
-          "file": "idle/00.png",
-          "w": 262,
-          "h": 446
-        }
-      ],
-      "fps": 1,
-      "loop": true,
-      "native": 0.4
-    },
-    "stance": {
-      "frames": [
-        {
-          "file": "stance/00.png",
-          "w": 298,
-          "h": 448
-        }
-      ],
-      "fps": 1,
-      "loop": true,
-      "native": 0.4
-    },
-    "ui_punch": {
-      "frames": [
-        {
-          "file": "ui_punch/00.png",
-          "w": 574,
-          "h": 609
-        }
-      ],
-      "fps": 1,
-      "loop": true,
-      "native": 0.3
-    },
     "kamehameha": {
       "frames": [
         {
@@ -58,6 +22,35 @@
       "loop": false,
       "native": 1.15
     },
+    "idle": {
+      "frames": [
+        {
+          "file": "idle/00.png",
+          "w": 109,
+          "h": 173
+        },
+        {
+          "file": "idle/01.png",
+          "w": 90,
+          "h": 178
+        }
+      ],
+      "fps": 1.6,
+      "loop": true,
+      "native": 1.0
+    },
+    "stance": {
+      "frames": [
+        {
+          "file": "stance/00.png",
+          "w": 94,
+          "h": 160
+        }
+      ],
+      "fps": 1,
+      "loop": true,
+      "native": 1.0
+    },
     "walk": {
       "frames": [
         {
@@ -79,28 +72,6 @@
           "file": "walk/03.png",
           "w": 90,
           "h": 178
-        }
-      ],
-      "fps": 6,
-      "loop": true,
-      "native": 1.0
-    },
-    "fly": {
-      "frames": [
-        {
-          "file": "fly/00.png",
-          "w": 94,
-          "h": 158
-        },
-        {
-          "file": "fly/01.png",
-          "w": 111,
-          "h": 169
-        },
-        {
-          "file": "fly/02.png",
-          "w": 85,
-          "h": 177
         }
       ],
       "fps": 6,
@@ -187,6 +158,18 @@
       "loop": true,
       "native": 1.0
     },
+    "punch": {
+      "frames": [
+        {
+          "file": "punch/00.png",
+          "w": 102,
+          "h": 175
+        }
+      ],
+      "fps": 1,
+      "loop": true,
+      "native": 1.0
+    },
     "dangle": {
       "frames": [
         {
@@ -217,7 +200,7 @@
           "h": 181
         }
       ],
-      "fps": 4,
+      "fps": 5,
       "loop": true,
       "native": 1.0
     },
@@ -267,6 +250,522 @@
         },
         {
           "file": "celebrate/01.png",
+          "w": 91,
+          "h": 172
+        }
+      ],
+      "fps": 4,
+      "loop": true,
+      "native": 1.0
+    },
+    "kamehameha__ssj": {
+      "frames": [
+        {
+          "file": "kamehameha__ssj/00.png",
+          "w": 127,
+          "h": 154
+        },
+        {
+          "file": "kamehameha__ssj/01.png",
+          "w": 127,
+          "h": 136
+        },
+        {
+          "file": "kamehameha__ssj/02.png",
+          "w": 157,
+          "h": 148
+        }
+      ],
+      "fps": 5,
+      "loop": false,
+      "native": 1.15
+    },
+    "kamehameha__ui": {
+      "frames": [
+        {
+          "file": "kamehameha__ui/00.png",
+          "w": 127,
+          "h": 154
+        },
+        {
+          "file": "kamehameha__ui/01.png",
+          "w": 127,
+          "h": 136
+        },
+        {
+          "file": "kamehameha__ui/02.png",
+          "w": 157,
+          "h": 148
+        }
+      ],
+      "fps": 5,
+      "loop": false,
+      "native": 1.15
+    },
+    "idle__ssj": {
+      "frames": [
+        {
+          "file": "idle__ssj/00.png",
+          "w": 109,
+          "h": 173
+        },
+        {
+          "file": "idle__ssj/01.png",
+          "w": 90,
+          "h": 178
+        }
+      ],
+      "fps": 1.6,
+      "loop": true,
+      "native": 1.0
+    },
+    "idle__ui": {
+      "frames": [
+        {
+          "file": "idle__ui/00.png",
+          "w": 109,
+          "h": 173
+        },
+        {
+          "file": "idle__ui/01.png",
+          "w": 90,
+          "h": 178
+        }
+      ],
+      "fps": 1.6,
+      "loop": true,
+      "native": 1.0
+    },
+    "stance__ssj": {
+      "frames": [
+        {
+          "file": "stance__ssj/00.png",
+          "w": 94,
+          "h": 160
+        }
+      ],
+      "fps": 1,
+      "loop": true,
+      "native": 1.0
+    },
+    "stance__ui": {
+      "frames": [
+        {
+          "file": "stance__ui/00.png",
+          "w": 94,
+          "h": 160
+        }
+      ],
+      "fps": 1,
+      "loop": true,
+      "native": 1.0
+    },
+    "walk__ssj": {
+      "frames": [
+        {
+          "file": "walk__ssj/00.png",
+          "w": 91,
+          "h": 186
+        },
+        {
+          "file": "walk__ssj/01.png",
+          "w": 85,
+          "h": 179
+        },
+        {
+          "file": "walk__ssj/02.png",
+          "w": 109,
+          "h": 173
+        },
+        {
+          "file": "walk__ssj/03.png",
+          "w": 90,
+          "h": 178
+        }
+      ],
+      "fps": 6,
+      "loop": true,
+      "native": 1.0
+    },
+    "walk__ui": {
+      "frames": [
+        {
+          "file": "walk__ui/00.png",
+          "w": 91,
+          "h": 186
+        },
+        {
+          "file": "walk__ui/01.png",
+          "w": 85,
+          "h": 179
+        },
+        {
+          "file": "walk__ui/02.png",
+          "w": 109,
+          "h": 173
+        },
+        {
+          "file": "walk__ui/03.png",
+          "w": 90,
+          "h": 178
+        }
+      ],
+      "fps": 6,
+      "loop": true,
+      "native": 1.0
+    },
+    "jump__ssj": {
+      "frames": [
+        {
+          "file": "jump__ssj/00.png",
+          "w": 87,
+          "h": 162
+        },
+        {
+          "file": "jump__ssj/01.png",
+          "w": 94,
+          "h": 165
+        },
+        {
+          "file": "jump__ssj/02.png",
+          "w": 111,
+          "h": 169
+        },
+        {
+          "file": "jump__ssj/03.png",
+          "w": 85,
+          "h": 177
+        },
+        {
+          "file": "jump__ssj/04.png",
+          "w": 88,
+          "h": 181
+        }
+      ],
+      "fps": 11,
+      "loop": false,
+      "native": 1.0
+    },
+    "jump__ui": {
+      "frames": [
+        {
+          "file": "jump__ui/00.png",
+          "w": 87,
+          "h": 162
+        },
+        {
+          "file": "jump__ui/01.png",
+          "w": 94,
+          "h": 165
+        },
+        {
+          "file": "jump__ui/02.png",
+          "w": 111,
+          "h": 169
+        },
+        {
+          "file": "jump__ui/03.png",
+          "w": 85,
+          "h": 177
+        },
+        {
+          "file": "jump__ui/04.png",
+          "w": 88,
+          "h": 181
+        }
+      ],
+      "fps": 11,
+      "loop": false,
+      "native": 1.0
+    },
+    "crouch__ssj": {
+      "frames": [
+        {
+          "file": "crouch__ssj/00.png",
+          "w": 87,
+          "h": 162
+        }
+      ],
+      "fps": 1,
+      "loop": true,
+      "native": 1.0
+    },
+    "crouch__ui": {
+      "frames": [
+        {
+          "file": "crouch__ui/00.png",
+          "w": 87,
+          "h": 162
+        }
+      ],
+      "fps": 1,
+      "loop": true,
+      "native": 1.0
+    },
+    "rise__ssj": {
+      "frames": [
+        {
+          "file": "rise__ssj/00.png",
+          "w": 94,
+          "h": 165
+        }
+      ],
+      "fps": 1,
+      "loop": true,
+      "native": 1.0
+    },
+    "rise__ui": {
+      "frames": [
+        {
+          "file": "rise__ui/00.png",
+          "w": 94,
+          "h": 165
+        }
+      ],
+      "fps": 1,
+      "loop": true,
+      "native": 1.0
+    },
+    "fall__ssj": {
+      "frames": [
+        {
+          "file": "fall__ssj/00.png",
+          "w": 85,
+          "h": 177
+        }
+      ],
+      "fps": 1,
+      "loop": true,
+      "native": 1.0
+    },
+    "fall__ui": {
+      "frames": [
+        {
+          "file": "fall__ui/00.png",
+          "w": 85,
+          "h": 177
+        }
+      ],
+      "fps": 1,
+      "loop": true,
+      "native": 1.0
+    },
+    "land__ssj": {
+      "frames": [
+        {
+          "file": "land__ssj/00.png",
+          "w": 88,
+          "h": 181
+        }
+      ],
+      "fps": 1,
+      "loop": true,
+      "native": 1.0
+    },
+    "land__ui": {
+      "frames": [
+        {
+          "file": "land__ui/00.png",
+          "w": 88,
+          "h": 181
+        }
+      ],
+      "fps": 1,
+      "loop": true,
+      "native": 1.0
+    },
+    "punch__ssj": {
+      "frames": [
+        {
+          "file": "punch__ssj/00.png",
+          "w": 102,
+          "h": 175
+        }
+      ],
+      "fps": 1,
+      "loop": true,
+      "native": 1.0
+    },
+    "punch__ui": {
+      "frames": [
+        {
+          "file": "punch__ui/00.png",
+          "w": 102,
+          "h": 175
+        }
+      ],
+      "fps": 1,
+      "loop": true,
+      "native": 1.0
+    },
+    "dangle__ssj": {
+      "frames": [
+        {
+          "file": "dangle__ssj/00.png",
+          "w": 94,
+          "h": 165
+        },
+        {
+          "file": "dangle__ssj/01.png",
+          "w": 111,
+          "h": 169
+        }
+      ],
+      "fps": 5,
+      "loop": true,
+      "native": 1.0
+    },
+    "dangle__ui": {
+      "frames": [
+        {
+          "file": "dangle__ui/00.png",
+          "w": 94,
+          "h": 165
+        },
+        {
+          "file": "dangle__ui/01.png",
+          "w": 111,
+          "h": 169
+        }
+      ],
+      "fps": 5,
+      "loop": true,
+      "native": 1.0
+    },
+    "climb__ssj": {
+      "frames": [
+        {
+          "file": "climb__ssj/00.png",
+          "w": 94,
+          "h": 165
+        },
+        {
+          "file": "climb__ssj/01.png",
+          "w": 88,
+          "h": 181
+        }
+      ],
+      "fps": 5,
+      "loop": true,
+      "native": 1.0
+    },
+    "climb__ui": {
+      "frames": [
+        {
+          "file": "climb__ui/00.png",
+          "w": 94,
+          "h": 165
+        },
+        {
+          "file": "climb__ui/01.png",
+          "w": 88,
+          "h": 181
+        }
+      ],
+      "fps": 5,
+      "loop": true,
+      "native": 1.0
+    },
+    "shadowbox__ssj": {
+      "frames": [
+        {
+          "file": "shadowbox__ssj/00.png",
+          "w": 94,
+          "h": 160
+        },
+        {
+          "file": "shadowbox__ssj/01.png",
+          "w": 87,
+          "h": 179
+        },
+        {
+          "file": "shadowbox__ssj/02.png",
+          "w": 102,
+          "h": 175
+        },
+        {
+          "file": "shadowbox__ssj/03.png",
+          "w": 90,
+          "h": 179
+        },
+        {
+          "file": "shadowbox__ssj/04.png",
+          "w": 94,
+          "h": 168
+        },
+        {
+          "file": "shadowbox__ssj/05.png",
+          "w": 102,
+          "h": 175
+        }
+      ],
+      "fps": 7,
+      "loop": true,
+      "native": 1.0
+    },
+    "shadowbox__ui": {
+      "frames": [
+        {
+          "file": "shadowbox__ui/00.png",
+          "w": 94,
+          "h": 160
+        },
+        {
+          "file": "shadowbox__ui/01.png",
+          "w": 87,
+          "h": 179
+        },
+        {
+          "file": "shadowbox__ui/02.png",
+          "w": 102,
+          "h": 175
+        },
+        {
+          "file": "shadowbox__ui/03.png",
+          "w": 90,
+          "h": 179
+        },
+        {
+          "file": "shadowbox__ui/04.png",
+          "w": 94,
+          "h": 168
+        },
+        {
+          "file": "shadowbox__ui/05.png",
+          "w": 102,
+          "h": 175
+        }
+      ],
+      "fps": 7,
+      "loop": true,
+      "native": 1.0
+    },
+    "celebrate__ssj": {
+      "frames": [
+        {
+          "file": "celebrate__ssj/00.png",
+          "w": 105,
+          "h": 168
+        },
+        {
+          "file": "celebrate__ssj/01.png",
+          "w": 91,
+          "h": 172
+        }
+      ],
+      "fps": 4,
+      "loop": true,
+      "native": 1.0
+    },
+    "celebrate__ui": {
+      "frames": [
+        {
+          "file": "celebrate__ui/00.png",
+          "w": 105,
+          "h": 168
+        },
+        {
+          "file": "celebrate__ui/01.png",
           "w": 91,
           "h": 172
         }

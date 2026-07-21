@@ -10,3 +10,4 @@ venv/
 art/debug/
 *.log
 .claude/
+/kamehameha_fix.png

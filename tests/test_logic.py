@@ -31,8 +31,8 @@ class StubAnim:
 class StubAssets:
     def __init__(self):
         names = [
-            "idle", "walk", "fly", "jump", "crouch", "rise", "fall", "land",
-            "dangle", "climb", "shadowbox", "celebrate", "kamehameha", "stance", "ui_punch",
+            "idle", "walk", "jump", "crouch", "rise", "fall", "land",
+            "dangle", "climb", "shadowbox", "celebrate", "kamehameha", "stance", "punch",
         ]
         self.animations = {n: StubAnim() for n in names}
 

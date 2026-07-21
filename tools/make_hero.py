@@ -73,30 +73,49 @@ def draw_beam(img, ox, oy, tx, ty, unit):
         x = ox + math.cos(angle) * i * thick * 0.85
         y = oy + math.sin(angle) * i * thick * 0.85
         img.alpha_composite(seg, (int(x - thick / 2), int(y - thick / 2)))
-    muz = scaled(load("beam", "muzzle.png"), int(0.9 * unit))
+    muz = scaled(load("beam", "muzzle.png"), int(0.55 * unit))
     img.alpha_composite(muz, (int(ox - muz.width / 2), int(oy - muz.height / 2)))
-    head = scaled(load("beam", "head_0.png"), int(unit))
+    head = scaled(load("beam", "head_0.png"), int(0.85 * unit))
     img.alpha_composite(head, (int(tx - head.width / 2), int(ty - head.height / 2)))
-    imp = scaled(load("impact", "02.png"), int(1.2 * unit))
+    imp = scaled(load("impact", "02.png"), int(1.3 * unit))
     img.alpha_composite(imp, (int(tx - imp.width / 2), int(ty - imp.height / 2)))
+
+
+def aura(img, cx, foot_y, sprite, color, unit):
+    """Soft coloured glow behind a transformed sprite."""
+    from PIL import ImageFilter
+
+    sil = Image.new("RGBA", sprite.size, (0, 0, 0, 0))
+    px_s = sprite.load()
+    px_o = sil.load()
+    for y in range(sprite.height):
+        for x in range(sprite.width):
+            if px_s[x, y][3] > 40:
+                px_o[x, y] = color + (255,)
+    big = sil.resize((int(sprite.width * 1.35), int(sprite.height * 1.3)), Image.NEAREST)
+    big = big.filter(ImageFilter.GaussianBlur(6))
+    img.alpha_composite(big, (int(cx - big.width / 2), int(foot_y - big.height)))
 
 
 def main():
     img = sky()
-    body_h = 190
+    body_h = 200
 
-    # Firing Goku on the left aiming up and across.
-    fire = scaled(load("kamehameha", "02.png"), body_h)
-    fx = 90
+    # Super Saiyan Goku on the left firing a Kamehameha up and across.
+    fire = scaled(load("kamehameha__ssj", "02.png"), body_h)
+    fx = 110
+    aura(img, fx + fire.width // 2, GROUND, fire, (255, 214, 64), body_h)
     img.alpha_composite(fire, (fx, GROUND - fire.height))
-    hands = (fx + int(fire.width * 0.72), GROUND - int(fire.height * 0.55))
-    draw_beam(img, hands[0], hands[1], W - 250, 150, unit=body_h * 0.7)
+    hands = (fx + int(fire.width * 0.82), GROUND - int(fire.height * 0.52))
+    draw_beam(img, hands[0], hands[1], W - 230, 150, unit=body_h * 0.62)
 
-    # A couple of poses along the ground.
-    idle = scaled(load("idle", "00.png"), int(body_h * 0.95))
-    img.alpha_composite(idle, (int(W * 0.52), GROUND - idle.height))
-    stance = scaled(load("stance", "00.png"), int(body_h * 0.95))
-    img.alpha_composite(stance, (int(W * 0.66), GROUND - stance.height))
+    # Base and Ultra Instinct poses standing on the ground.
+    idle = scaled(load("idle", "00.png"), int(body_h * 0.92))
+    img.alpha_composite(idle, (int(W * 0.55), GROUND - idle.height))
+    ui = scaled(load("idle__ui", "00.png"), int(body_h * 0.92))
+    uix = int(W * 0.68)
+    aura(img, uix + ui.width // 2, GROUND, ui, (170, 224, 255), body_h)
+    img.alpha_composite(ui, (uix, GROUND - ui.height))
 
     d = ImageDraw.Draw(img)
     title = "Goku Desktop Pet"
@@ -109,6 +128,42 @@ def main():
            font=sf, fill=(210, 220, 240, 255))
     img.convert("RGB").save(os.path.join(ROOT, "art", "hero.png"))
     print("hero saved to art/hero.png")
+    make_showcase()
+
+
+def make_showcase():
+    """A clean strip showing the normal, Super Saiyan, Ultra Instinct, and
+    climbing states, for the README feature section."""
+    cells = [
+        ("idle", "00.png", None, "Normal"),
+        ("idle__ssj", "00.png", (255, 214, 64), "Super Saiyan"),
+        ("idle__ui", "00.png", (170, 224, 255), "Ultra Instinct"),
+        ("climb", "00.png", None, "Climbing"),
+    ]
+    cw, ch = 220, 300
+    strip = Image.new("RGBA", (cw * len(cells), ch), (18, 22, 40, 255))
+    d = ImageDraw.Draw(strip)
+    ground = ch - 46
+    body = 190
+    lf = font(22)
+    for i, (folder, fn, glow, label) in enumerate(cells):
+        ox = i * cw
+        d.rectangle([ox, 0, ox + cw - 1, ch - 1], outline=(44, 52, 78, 255))
+        sp = scaled(load(folder, fn), body)
+        cx = ox + cw // 2
+        if folder == "climb":
+            rope = scaled(load("fx", "rope.png"), int(body * 0.12))
+            ry = 20
+            while ry < ground - body * 0.45:
+                strip.alpha_composite(rope, (cx - rope.width // 2, ry))
+                ry += rope.height
+        if glow:
+            aura(strip, cx, ground, sp, glow, body)
+        strip.alpha_composite(sp, (cx - sp.width // 2, ground - sp.height))
+        tw = d.textlength(label, font=lf)
+        d.text((cx - tw / 2, ground + 12), label, font=lf, fill=(220, 228, 245, 255))
+    strip.convert("RGB").save(os.path.join(ROOT, "art", "showcase.png"))
+    print("showcase saved to art/showcase.png")
 
 
 if __name__ == "__main__":

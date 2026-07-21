@@ -2,11 +2,12 @@
 
 ![Goku Desktop Pet banner](art/hero.png)
 
-A pixel art Goku who lives on your desktop. He wanders around, jumps to warm up,
-climbs the edges of your screen, stands on and rides your floating windows,
-watches your mouse, and can be picked up and thrown. Leave him alone for a few
-hours and he will turn to your cursor, charge up, and fire a Kamehameha straight
-at it.
+A pixel art Goku who lives on your desktop. He walks along the bottom of your
+screen, climbs a rope up the edges, jumps to warm up, stands on and rides your
+floating windows, watches your mouse, and can be picked up and thrown. Every so
+often he powers up into Super Saiyan or Ultra Instinct. Leave him alone for a
+few hours and he will turn to your cursor, charge up, and fire a Kamehameha
+straight at it.
 
 Runs on Windows and Linux.
 
@@ -14,24 +15,34 @@ Runs on Windows and Linux.
 
 ## Features
 
-- **Free roaming.** Goku walks, flies, shadow boxes, celebrates, and takes the
-  occasional nap while you work.
+- **Free roaming.** Goku walks, jumps, shadow boxes, celebrates, and takes the
+  occasional nap while you work. He moves along one axis at a time: he walks left
+  and right, and changes height only by jumping or by climbing a rope up a screen
+  edge, so he never drifts diagonally through empty space.
+- **Transformations.** Now and then he powers up into Super Saiyan (golden hair
+  and aura) or Ultra Instinct (silver hair and aura), then reverts. Both are
+  recolours of the same animated Goku, so the character stays consistent.
 - **Mouse aware.** He turns to watch your cursor when it comes close. Click to
-  poke him into a fighting stance. Click him fast a few times for a surprise.
-- **Grab and throw.** Pick him up with the mouse and fling him. He falls with
-  real gravity, bounces, and kicks up a little dust when he lands.
+  poke him into a fighting stance. Click him fast a few times for an Ultra
+  Instinct surprise.
+- **Grab and throw.** Pick him up with the mouse (the one time he can go
+  anywhere) and fling him. He falls with real gravity, bounces, and kicks up a
+  little dust when he lands.
 - **Windows are platforms.** He stands on the title bars of your other windows
   and rides them as you drag them around. Close the window and he drops.
-- **Climbing.** He scales the left and right edges of the screen and hangs from
-  the top before dropping back down.
-- **Idle Kamehameha.** Ignore him long enough and he charges a beam and fires it
-  at your cursor, complete with a charging orb, muzzle flare, and impact burst.
-  The wait time is configurable, from one hour up to eight, or off.
+- **Rope climbing.** He walks to a screen edge, grabs a rope, and climbs it to
+  the top, then drops back down.
+- **Idle Kamehameha.** Ignore him long enough and he turns to your cursor,
+  charges a beam from his hands, and fires it, complete with a charging orb, a
+  muzzle flare, and an impact burst right at the pointer. The wait time is
+  configurable, from one hour up to eight, or off.
 - **Speech bubbles, multi monitor roaming, and adjustable size**, all from the
   tray icon or the right click menu.
 
 Every effect, the Kamehameha beam included, is drawn from pixels so the whole
 thing keeps a consistent retro look.
+
+![Normal, Super Saiyan, Ultra Instinct, and climbing](art/showcase.png)
 
 ---
 
@@ -98,7 +109,7 @@ If you prefer, you can skip the script and just
 | --- | --- |
 | Move the cursor near him | He turns to face it |
 | Single left click | Poke him into a fighting stance |
-| Fast triple click | Ultra Instinct punch and a flash |
+| Fast triple click | Transform to Ultra Instinct and throw a punch |
 | Left click and drag | Pick him up and carry him |
 | Release while moving | Throw him, he falls and bounces |
 | Right click | Open the menu |
@@ -112,7 +123,7 @@ Right click Goku or use the tray icon for:
 | --- | --- |
 | Kamehameha now | Fire a beam at the cursor immediately |
 | Jump | Make him hop |
-| Move to next screen | Fly to your other monitor (multi monitor only) |
+| Move to next screen | Jump to your other monitor (multi monitor only) |
 | Pause | Freeze him in place |
 | Stand on windows | Toggle standing on other windows |
 | Speech bubbles | Toggle the occasional chatter |
@@ -177,8 +188,9 @@ pet. If you want to regenerate them from the raw art:
 ```bash
 pip install pillow numpy scipy
 python tools/prepare_assets.py     # slice the source art into clean frames
-python tools/generate_beam.py      # draw the beam and effect pixels
-python tools/make_hero.py          # rebuild the README banner
+python tools/generate_forms.py     # recolour into Super Saiyan and Ultra Instinct
+python tools/generate_beam.py      # draw the beam, rope, and effect pixels
+python tools/make_hero.py          # rebuild the README banner and showcase
 ```
 
 ## Ideas for later

@@ -17,6 +17,8 @@ TICK_MS = 33
 FOOT = 6           # pixels of canvas kept below the feet
 TOP_PAD = 8        # headroom for Zzz and hair
 
+AURA_COLORS = {"ssj": (255, 214, 64), "ui": (170, 224, 255)}
+
 
 class PetWidget(QWidget):
     def __init__(self, assets, config, provider, menu_factory):
@@ -143,6 +145,7 @@ class PetWidget(QWidget):
                 self._particles.append({"key": "dust", "t": 0.0, "life": 0.42})
             elif ev[0] == "flash":
                 self._particles.append({"key": "flash", "t": 0.0, "life": 0.3})
+            # "aura" events need no particle; the aura follows brain.form.
         self.brain.events.clear()
 
     def _update_particles(self, dt: float) -> None:
@@ -178,13 +181,34 @@ class PetWidget(QWidget):
     def paintEvent(self, _event) -> None:
         if self._render is None:
             return
+        import math
+
         p = QPainter(self)
-        pix = self.assets.frame(self._render.anim, self._render.frame, self._render.mirror, self._render.flip_v)
+        r = self._render
+        pix = self.assets.frame(r.anim, r.frame, r.mirror, r.flip_v, r.form)
         sx = (self.canvas_w - pix.width()) // 2
-        if self._render.flip_v:
+        if r.flip_v:
             sy = TOP_PAD
         else:
             sy = self.canvas_h - FOOT - pix.height()
+
+        # Climbing rope, drawn behind Goku from the top of the canvas to his grip.
+        if self.brain.state == "climb_s":
+            self._paint_rope(p, sx, sy, pix)
+
+        # Transformation aura, a pulsing coloured glow behind the sprite.
+        if r.form != "base":
+            color = AURA_COLORS.get(r.form, (255, 255, 255))
+            sil = self.assets.silhouette(r.anim, r.frame, r.mirror, r.flip_v, r.form, color)
+            pulse = 0.08 + 0.04 * math.sin(self._last_t * 9)
+            for grow, alpha in ((1.30 + pulse, 0.16), (1.12 + pulse, 0.30)):
+                aw, ah = int(pix.width() * grow), int(pix.height() * grow)
+                ax = sx - (aw - pix.width()) // 2
+                ay = sy - (ah - pix.height()) // 2
+                p.setOpacity(alpha)
+                p.drawPixmap(ax, ay, sil.scaled(aw, ah, Qt.IgnoreAspectRatio, Qt.FastTransformation))
+            p.setOpacity(1.0)
+
         p.drawPixmap(sx, sy, pix)
 
         if self.brain.zzz:
@@ -212,6 +236,22 @@ class PetWidget(QWidget):
             p.setPen(QColor(0, 200, 0))
             p.drawText(4, 14, f"{self.brain.state} f{self._render.frame}")
         p.end()
+
+    def _paint_rope(self, p, sx, sy, pix) -> None:
+        rope = self.assets.effect("rope")
+        if rope.isNull():
+            return
+        rw = max(6, int(self.unit * 0.16))
+        rh = int(rw * rope.height() / rope.width())
+        scaled = rope.scaled(rw, rh, Qt.IgnoreAspectRatio, Qt.FastTransformation)
+        rx = (self.canvas_w - rw) // 2
+        grip = sy + int(pix.height() * 0.45)
+        # Scroll the rope so it looks like he is pulling himself up.
+        offset = int(self._last_t * self.unit * 1.15) % rh
+        y = grip - rh + offset
+        while y > -rh:
+            p.drawPixmap(rx, y, scaled)
+            y -= rh
 
     # input -----------------------------------------------------------------
 
@@ -297,10 +337,14 @@ class PetWidget(QWidget):
         cur = QGuiApplication.screenAt(QPointF(self.brain.x, self.brain.y).toPoint())
         idx = screens.index(cur) if cur in screens else 0
         target = screens[(idx + 1) % len(screens)].availableGeometry()
-        from .brain import FLY
+        # Teleport with a flash so he never glides diagonally across the gap.
+        from .brain import IDLE
 
-        self.brain._target = (target.center().x(), target.bottom() - self.unit)
-        self.brain._enter(FLY)
+        self.brain.x = target.center().x()
+        self.brain.y = target.bottom()
+        self.brain.on_wid = None
+        self.brain.events.append(("flash",))
+        self.brain._enter(IDLE)
 
     def set_debug(self, on: bool) -> None:
         self._debug = on
